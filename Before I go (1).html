@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Before I go</title>
+<meta name="claude:search" content="An interactive goodbye letter website. Open an airmail envelope, read a farewell letter, then fold it into a paper plane and watch it fly off. Cobalt blue sky with pale airmail paper and handwritten signature.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#2743c4;--paper:#eef4ff;--ink:#14205c;--red:#e0475b;--sun:#ffc43d;--on-sky:#eef4ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#0d1647;--paper:#dbe5fb;color-scheme:dark}}
+:root[data-theme="dark"]{--sky:#0d1647;--paper:#dbe5fb;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--sky);color:var(--on-sky);font:17px/1.75 "Young Serif",Georgia,serif;min-height:100vh;overflow-x:hidden}
+main{max-width:640px;margin:auto;padding:48px 20px 72px;text-align:center}
+h1{font-size:clamp(3rem,13vw,6.5rem);font-weight:400;line-height:.95;letter-spacing:-.03em;text-align:left}
+.sub{text-align:right;font:1.8rem/1.2 "Reenie Beanie",cursive;color:var(--sun);margin:8px 0 48px}
+
+.envelope{position:relative;display:block;width:min(100%,460px);aspect-ratio:1.6;margin:auto;border:0;padding:0;background:var(--paper);cursor:pointer;perspective:900px;transform:rotate(-3deg);transition:transform .3s;color:var(--ink);font:inherit}
+.envelope:hover{transform:rotate(0)}
+.envelope::before{content:"";position:absolute;inset:0;border:10px solid transparent;border-image:repeating-linear-gradient(135deg,var(--red) 0 12px,var(--paper) 12px 20px,var(--sky) 20px 32px,var(--paper) 32px 40px) 10}
+.flap{position:absolute;inset:0 0 40% 0;background:#cfdcfa;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s}
+.opening .flap{transform:rotateX(180deg)}
+.stamp{position:absolute;right:26px;bottom:26px;width:58px;height:70px;background:var(--sun);outline:4px dotted var(--paper);outline-offset:-2px;display:grid;place-items:center;font-size:1.6rem}
+.to{position:absolute;left:30px;bottom:24px;font:2rem/1 "Reenie Beanie",cursive;text-align:left}
+
+.letter{display:none;background:var(--paper);color:var(--ink);text-align:left;padding:clamp(24px,7vw,56px);box-shadow:14px 18px 0 #0003;background-image:linear-gradient(transparent 33.2%,#14205c14 33.3%,transparent 33.6%,transparent 66.4%,#14205c14 66.6%,transparent 66.8%)}
+.letter.show{display:block;animation:unfold 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes unfold{from{clip-path:inset(40% 0);transform:translateY(40px)}to{clip-path:inset(-10%)}}
+.letter p{margin-bottom:1.2em}
+.sign{font:2.6rem/1 "Reenie Beanie",cursive}
+
+.actions{display:none;margin-top:44px}
+.actions.show{display:block}
+.btn{font:inherit;background:var(--sun);color:#14205c;border:0;padding:14px 28px;border-radius:40px 6px 40px 6px;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+
+.letter.fold{animation:fold .7s forwards ease-in}
+@keyframes fold{to{transform:scale(.1) rotate(-20deg);opacity:0}}
+.plane{position:fixed;left:50%;top:50%;width:150px;fill:var(--paper);opacity:0;pointer-events:none}
+.plane.fly{animation:fly 2.2s .5s forwards cubic-bezier(.5,0,.7,.4)}
+@keyframes fly{0%{opacity:1;transform:translate(-50%,-50%)}25%{opacity:1;transform:translate(-80%,-20%) rotate(8deg)}100%{opacity:1;transform:translate(60vw,-80vh) rotate(-25deg) scale(.3)}}
+.sent{display:none;padding-top:20px}
+.sent.show{display:block}
+.sent h2{font-weight:400;font-size:2.4rem;line-height:1.2;margin-bottom:24px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Before<br>I go</h1>
+  <p class="sub">there’s something I wanted you to have</p>
+
+  <button class="envelope" id="envelope" aria-label="Open the letter">
+    <span class="flap"></span>
+    <span class="to">for you<br>(tap to open)</span>
+    <span class="stamp" aria-hidden="true">✈</span>
+  </button>
+
+  <article class="letter" id="letter">
+    <p>I know you're not gonna probably read this kasi super haba and I was writing this while I'm literally crying so I'm sorry in advanced if it is too long and dramatic. P'wede ba akong magalit sa'yo habang iniiyak ko 'to. Okay lang kahit hindi mo basahin lahat, gusto ko lang ilabas kasi super bigat na. I'm so sorry.</p>
+    <p>Why it feels so heavy right now. It is too much heavy. My chest hurts every time na naaalala kita. Akala ko kaya ko nang wala ka at dapat hindi na kita mamimiss at mag-reach out sa'yo, akala ko kaya ko. Despite those everything na ginawa mo sa'kin, bakit ikaw pa rin hinahanap ko:((( nakakainis naman e. Naghihintay pa rin ako ng chats mo kahit alam kong wala na, iniistalk ko pa rin profile mo sa fb at ig. Tinitignan ko pa rin mga reposts mo, at stories mo. Chinecheck kung may bago ka na. Tanggap ko naman na hindi mo ako kayang pahalagahan at panindigan kasi hindi mo naman ako ganon ka-gusto simula pa lang. Tanggap ko naman na sa una ka lang magaling at hindi mo kayang ibigay sa'kin yung consistency and love mo. Matapos mo ibigay sa'kin nung una lahat ng clingy side at sweet side mo. Tanggap ko naman pero bakit may mga oras na namimiss kita nang sobra. Na para bang isang chat mo lang ay okay na ako, isang chat mo lang nakakalimutan ko na agad yung mga gabing iniyakan ko at ang bilis ko magpatawad pagdating sa'yo. I always tried to understand you pero pa'no naman ako :(((. Palagi kong iniisip kung may nagawa ba akong mali para ganon mo ako kadaling bitawan. All I gave you was genuine effort with pure intentions naman e :(((. Nararamdaman kong naaawa ka lang sa'kin, awa at guilt na lang ang kaya mong ibigay sa'kin, at sigurado akong hindi mo talaga ako nakikita sa future mo. Sorry ito na-ffeel ko.</p>
+    <p>Para akong nag-bbeg at nag-cchase na sa'yo.</p>
+    <p>Only if you knew how badly I want to continue this, only if you knew how badly I want this to work out despite those everything you've done, even though binigyan mo ako ng trust issue o magtiwala ulit, even though nagawa mong magsinungaling sa'kin at iignore ako, hiding me from your life while updating everyone on instagram. I don't think na you're emotionally overwhelmed kasi it takes a the same energy sa post ng story at sa pag-update sa'kin. Kung alam mo lang nung time na nalaman ko yon, gabi gabi akong umiiyak at iniisip kung ano ba nagawa kong mali</p>
+    <p>Alam mo yung araw na nalaman kong naka-hide ako sa stories mo. Yung time na nalaman ko na habang ikaw nakakapag story online at nakakapag-share ng life publicly while me ay iniignore mo lang and even hindi nag-sesend ng updates. It takes the same energy ng pagsend ng updates and story online. That's when I knew that you don't really loved me. You don't actually loved me. Even though super sweet at lambing mo nung una, I realized na tama ako nong tinanong ko sa'yo na you just love the idea of being loved and cared for. If it is true and genuine love of yours, then bakit bigla ka na lang naglaho.</p>
+    <p>Ang hirap lang na tanggapin at isipin na kaya mo siyang gawin sa'kin. Gabi gabi ko iniiyakan yan kakaisip kung bakit. Capable kang gawin yan sa'kin, especially magsinungaling, how much more pa kaya sa ibang bagay. You're capable of doing that small things, how much more sa malalaking bagay. Alam mo, I felt a lot of disrespect the moment na nalaman ko yan at nagsinungaling ka pa :(((( sobrang bigattt. Ang sakit sakit ng ginawa mo sa'kin. I realized that if you truly want a person or if you're invested to that person, hindi mo siya magagawang i-hide sa stories even magsinungaling. And I guess, that's the time I knew, you never really loved me. When it comes in building a relationship, two people needs to work each other in order to create a healthy relationship. I was super excited pa naman sana and I was willingly give everything for you. I can love you unconditionally with gentleness.</p>
+  </article>
+
+  <div class="actions" id="actions">
+    <button class="btn" id="send">Fold into a paper plane</button>
+  </div>
+
+  <div class="sent" id="sent" aria-live="polite">
+    <h2>Off it goes.<br>Goodbye.</h2>
+    <button class="btn" id="again">Read it again</button>
+  </div>
+</main>
+
+<svg class="plane" id="plane" viewBox="0 0 100 70" aria-hidden="true">
+  <path d="M0 30 100 0 62 70 44 46Z"/><path d="M44 46 100 0 40 66Z" opacity=".6"/>
+</svg>
+
+<script>
+const $ = id => document.getElementById(id);
+const envelope = $('envelope'), letter = $('letter'), actions = $('actions'), sent = $('sent'), plane = $('plane');
+
+function showLetter() {
+  letter.classList.add('show');
+  actions.classList.add('show');
+}
+
+envelope.addEventListener('click', () => {
+  envelope.classList.add('opening');
+  setTimeout(() => { envelope.style.display = 'none'; showLetter(); }, 650);
+});
+
+$('send').addEventListener('click', () => {
+  actions.classList.remove('show');
+  letter.classList.add('fold');
+  plane.classList.add('fly');
+  setTimeout(() => {
+    letter.classList.remove('show', 'fold');
+    plane.classList.remove('fly');
+    sent.classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 2700);
+});
+
+$('again').addEventListener('click', () => {
+  sent.classList.remove('show');
+  showLetter();
+});
+</script>
+</body>
+</html>
